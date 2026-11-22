@@ -1,0 +1,73 @@
+{
+  "slug": "02-Project-Chaos-Web-v2",
+  "expected_files": 1148,
+  "missing": [],
+  "changed": [],
+  "crc_ok": true,
+  "extension_counts": {
+    ".tres": 181,
+    ".wav": 326,
+    ".import": 327,
+    ".gd": 79,
+    ".mjs": 16,
+    ".py": 4,
+    ".tsx": 64,
+    ".uid": 79,
+    ".sh": 4,
+    ".ts": 18,
+    ".png": 3,
+    ".mts": 2,
+    ".css": 4,
+    ".json": 8,
+    ".js": 8,
+    ".txt": 4,
+    ".cfg": 1,
+    ".godot": 1,
+    ".svg": 2,
+    "": 3,
+    ".license": 1,
+    ".sql": 2,
+    ".md": 4,
+    ".pck": 1,
+    ".html": 3,
+    ".tscn": 1,
+    ".gz": 1,
+    ".cmd": 1
+  },
+  "unresolved_literal_references": [
+    {
+      "file": "codigo-fonte/shell/index.html",
+      "tag": "link",
+      "attribute": "href",
+      "reference": "index.icon.png",
+      "resolved": "codigo-fonte/shell/index.icon.png",
+      "classification": "Referência de template: conferir artefato gerado e processo de build"
+    },
+    {
+      "file": "codigo-fonte/shell/index.html",
+      "tag": "a",
+      "attribute": "href",
+      "reference": "credits.html",
+      "resolved": "codigo-fonte/shell/credits.html",
+      "classification": "Referência de template: conferir artefato gerado e processo de build"
+    },
+    {
+      "file": "codigo-fonte/shell/index.html",
+      "tag": "script",
+      "attribute": "src",
+      "reference": "index.js",
+      "resolved": "codigo-fonte/shell/index.js",
+      "classification": "Referência de template: conferir artefato gerado e processo de build"
+    },
+    {
+      "file": "codigo-fonte/shell/index.html",
+      "tag": "script",
+      "attribute": "src",
+      "reference": "web-config.js",
+      "resolved": "codigo-fonte/shell/web-config.js",
+      "classification": "Referência de template: conferir artefato gerado e processo de build"
+    }
+  ],
+  "external_references": [],
+  "scope": "Comparação SHA-256 com fontes selecionadas e CRC; referências literais HTML/CSS. Não é teste funcional nem análise integral de recursos dinâmicos/imports. ZIPs aninhados preservados byte a byte."
+}

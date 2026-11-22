@@ -1,0 +1,37 @@
+PROJECT CHAOS — SITE V2 / JOGO WEB 0.10
+
+Exportado em 22/11/2026. Última versão salva no Sites e confirmada no repositório remoto: 2.
+Commit: e2bbf47b14af9f3453cd56ca16544f8b5f8fa2c7
+Data: 06/11/2026, 13:15:09 (UTC-03:00).
+Site original: https://jogar-chaos.thiagoh-vieira02.chatgpt.site
+
+CONTEÚDO
+codigo-fonte/: todos os 1.148 arquivos rastreados do commit original, incluindo projeto Godot, recursos, documentação, testes, exportação Web pronta, frontend, backend, migrações, lockfile e arquivos ocultos.
+extras/template-godot-web/: template Web sem threads e provenance.json recuperados do ambiente que produziu a exportação. São complementos locais, não arquivos do commit original.
+PROMPT-PARA-GITHUB.txt: prompt específico para implementar a adaptação e a publicação automática.
+MANIFESTO-SHA256.txt: hashes de todos os arquivos entregues, exceto o próprio manifesto.
+
+COMO USAR
+Extraia o ZIP. Coloque o conteúdo de codigo-fonte na raiz do repositório GitHub, incluindo arquivos ocultos. Forneça o prompt ao agente que fará a adaptação. O preset Godot referencia um caminho absoluto antigo para web_nothreads_release.zip; o template correspondente está em extras e o prompt orienta tornar esse caminho portátil.
+O ZIP preserva a versão existente. A adaptação externa ainda não está implementada.
+
+HOSPEDAGEM
+O jogo Web já está exportado em public/game. Porém login e saves na nuvem dependem do servidor, do D1 e da identidade fornecida pelo Sites. Apenas enviar ao GitHub Pages não reproduz o site completo. O prompt cobre GitHub + Cloudflare Workers/D1 e um login validado no servidor, com configuração inicial e publicação automática por push.
+O código atual usa cabeçalhos de identidade da infraestrutura Sites; não é seguro confiar em cabeçalhos enviados pelo visitante em uma hospedagem independente. A migração precisa substituir essa integração.
+GitHub Pages: https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
+Cloudflare: https://developers.cloudflare.com/workers/wrangler/configuration/
+
+VERIFICAÇÕES DESTA EXPORTAÇÃO
+- Commit coincide com a versão 2, a mais recente listada no Sites.
+- 1.148 arquivos comparados com o checkout local antigo: nenhum conteúdo diferente, desconsiderando finais de linha CRLF/LF; nenhum arquivo local não rastreado encontrado nesse checkout.
+- scripts/test-cloud.mjs passou: backup pendente, reconexão, conflitos, sessão expirada, troca de conta, resposta perdida e alterações enfileiradas.
+- scripts/test-progress.mjs passou no checkout local equivalente, aproveitando dependências instaladas: autenticação simulada, isolamento de contas, revisão, concorrência, origem, limites, 120 casos adversariais e idempotência. SQLite local em memória; não é teste de produção.
+- Sintaxe dos scripts da página verificada; integridade dos arquivos e do ZIP conferida.
+Não foram refeitos build completo, exportação Godot, teste visual ou login com contas reais nesta entrega. Os relatos de testes anteriores em README/STATUS permanecem como histórico, não como verificações novas.
+
+ESCOPO E LIMITES
+O pacote é completo para os arquivos rastreados da versão Web recuperada. Não inclui node_modules, histórico .git, caches, credenciais, banco de contas/saves em produção ou saves locais. Também não inclui o executável Windows: a versão nativa 0.10 é uma entrega separada, e o projeto Godot aqui é o port Web.
+As pendências históricas do jogo estão preservadas em game-src/STATUS.md e documentation. Não há certificação de ausência de falhas ou de conclusão integral do mega prompt. O disco D: não está montado neste ambiente, portanto alterações não publicadas nele não foram comparadas.
+
+REVISÃO AUDITADA
+Nenhum dos 1148 arquivos da fonte selecionada está ausente ou alterado. Leia AUDITORIA.json e INFRAESTRUTURA.txt. Esta constatação não certifica todo recurso externo ou teste em produção.

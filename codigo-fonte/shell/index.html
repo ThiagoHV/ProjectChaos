@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#080f1c">
+  <meta name="description" content="Entre na Grid. Jogue PROJECT CHAOS no navegador: quinze bosses, combate geométrico e um desafio impossível de largar.">
+  <title>PROJECT CHAOS — Jogue online</title>
+  <link rel="icon" href="index.icon.png">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./" aria-label="PROJECT CHAOS, início"><span class="brand-icon" aria-hidden="true">◇</span> PROJECT <b>CHAOS</b></a><span class="edition">EDIÇÃO WEB · 0.10</span><button id="fullscreen" type="button" hidden>Tela cheia ↗</button></header>
+  <main id="game-area">
+    <section class="welcome" id="welcome" aria-labelledby="title">
+      <div class="art" aria-hidden="true"><svg viewBox="0 0 320 240"><defs><radialGradient id="halo"><stop stop-color="#42e5d4" stop-opacity=".14"/><stop offset="1" stop-color="#42e5d4" stop-opacity="0"/></radialGradient></defs><ellipse cx="160" cy="130" rx="150" ry="110" fill="url(#halo)"/><g fill="none" stroke="#4be5d6"><path d="M160 21L281 217H39Z" stroke-width="2"/><path d="M160 60L246 200H74Z" opacity=".35"/><path d="M160 21L160 217M39 217L221 119M281 217L99 119" opacity=".2"/><rect x="143" y="115" width="34" height="34" stroke-width="3" transform="rotate(45 160 132)"/><rect x="153" y="125" width="14" height="14" fill="#4be5d6"/></g><g fill="#ed7acf"><circle cx="40" cy="96" r="3"/><circle cx="285" cy="65" r="3"/><circle cx="257" cy="158" r="2"/></g></svg></div>
+      <p class="eyebrow">A GRID ESTÁ EM COLAPSO. VOCÊ É NEX.</p>
+      <h1 id="title">DOMINE O<br><span>IMPOSSÍVEL.</span></h1>
+      <p class="intro">Desvie do caos. Encontre a abertura.<br>Enfrente quinze Arquitetos em um mundo de pura geometria.</p>
+      <button disabled id="start" type="button" class="primary">Jogar agora <span aria-hidden="true">→</span></button>
+      <p id="status" role="status" aria-live="polite">Direto no navegador. Sem instalar.</p>
+      <progress id="progress" max="100" value="0" hidden aria-label="Carregamento do jogo"></progress>
+      <details id="controls"><summary>Primeira vez? Veja os controles</summary><div class="keys"><span><kbd>W A S D</kbd> mover</span><span><kbd>Mouse</kbd> mirar</span><span><kbd>Clique</kbd> disparar</span><span><kbd>Espaço</kbd> pular</span><span><kbd>Shift</kbd> dash</span><span><kbd>E</kbd> parry</span><span><kbd>Q</kbd> Ruptura</span><span><kbd>Esc</kbd> pausa</span></div><p>Comece em <strong>Jogar → Tutorial interativo</strong>. Use teclado e mouse ou um controle compatível.</p></details>
+    </section>
+    <section id="stage" class="stage" hidden aria-label="Jogo PROJECT CHAOS"><canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="Área do jogo. Use teclado e mouse. Escape abre a pausa.">Seu navegador precisa suportar jogos WebGL 2.</canvas></section>
+  </main>
+  <aside class="account" aria-label="Conta e sincronização"><span id="account-name"></span> <a id="login" hidden href="/signin-with-chatgpt?return_to=%2Fgame%2Findex.html" target="_top">Entrar com ChatGPT →</a> <a id="logout" hidden href="/signout-with-chatgpt?return_to=%2Fgame%2Findex.html" target="_top">Salvar e sair da conta</a><p id="cloud-status" role="status">Consultando sua conta…</p><div id="recovery" hidden><button id="download-save">Baixar cópia do progresso</button><button id="use-cloud">Carregar versão da nuvem</button></div></aside><footer><span class="save-dot" aria-hidden="true"></span> Campanhas, conquistas e configurações salvas na sua conta.<br><small>Aguarde “Salvo na nuvem” e saia da conta ao terminar em um computador compartilhado. O jogo retoma nos pontos de salvamento, não no meio de um combate.</small><p><a href="credits.html">Créditos e licenças</a></p></footer>
+  <pre id="diagnostic" hidden aria-label="Diagnóstico local"></pre>
+  <script src="index.js"></script>
+  <script src="web-config.js"></script>
+  <script src="cloud.js"></script>
+  <script src="page.js"></script>
+</body>
+</html>

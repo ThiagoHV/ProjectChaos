@@ -1,0 +1,37 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat_balance.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+platform_speed = 330.0
+arena_speed = 350.0
+acceleration = 2100.0
+friction = 2400.0
+gravity = 1200.0
+jump_speed = 480.0
+jump_cut_speed = 200.0
+jump_buffer = 0.12
+coyote_time = 0.1
+dash_speed = 900.0
+dash_duration = 0.16
+upgraded_dash_duration = 0.18
+dash_invulnerability = 0.12
+improved_dash_invulnerability = 0.16
+dash_recharge = 1.2
+upgraded_dash_recharge = 0.95
+parry_window = 0.15
+improved_parry_window = 0.22
+parry_recharge = 0.6
+parry_hitstop = 0.045
+energy_regeneration = 3.0
+improved_energy_regeneration = 5.0
+special_costs = PackedFloat32Array(40,45,50,50,35,70,45,60)
+special_recharge = 0.6
+rupture_damage = 140.0
+improved_rupture_damage = 210.0
+rupture_invulnerability = 0.8
+projectile_limit = 1400
+particle_limit = 350
+minimum_attack_warning = 0.65
+close_spawn_warning = 0.45

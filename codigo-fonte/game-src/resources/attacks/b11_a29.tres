@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/attack_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+identifier = "b11_a29"
+display_name = "THE IMPOSSIBLE"
+patterns = Array[int]([60, 59, 80])
+warning = 1.1
+duration = 14.0
+recovery = 2.0
+phase = 5
+shape = "circle"
+
+schema_version = 2
+geometry = {"seek_duration": 1.1, "seek_turn": 1.6, "reflection_limit": 3}
+force_defaults = {"strength_scale": 1.0}

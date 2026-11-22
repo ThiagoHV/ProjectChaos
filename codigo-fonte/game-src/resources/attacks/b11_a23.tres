@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/attack_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+identifier = "b11_a23"
+display_name = "ABSOLUTE COLLAPSE"
+patterns = Array[int]([5, 9, 64])
+warning = 1.1
+duration = 5.2
+recovery = 1.2
+phase = 4
+shape = "circle"
+
+schema_version = 2
+geometry = {"seek_duration": 1.1, "seek_turn": 1.6, "reflection_limit": 3}
+force_defaults = {"strength_scale": 1.0}

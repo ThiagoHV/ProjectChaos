@@ -1,0 +1,3 @@
+Godot 4.5.1 Web + app Worker/Vinext + D1 DB. Duas migrações drizzle. Substituir autenticação ChatGPT/Sites por identidade verificada; associar saves ao novo usuário com plano de migração. Template de exportação em extras; prepare_web.py monta shell e artefatos. Servir wasm.gz com MIME/Content-Encoding corretos e testar saves, conflitos e retomada.
+
+Configuração de conta/serviços/segredos ocorre uma vez antes do primeiro deploy. SQL e esquema permitem criar banco novo; não incluem dados vivos nem credenciais. Dependências baixadas pelo gerenciador não são arquivos-fonte ausentes.
