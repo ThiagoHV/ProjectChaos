@@ -46,3 +46,4 @@ yarn-error.log*
 
 game-src/.godot/
 **/__pycache__/
+.vercel

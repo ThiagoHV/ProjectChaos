@@ -1,0 +1,2 @@
+-- Schema snapshot; execute only in a fresh database.
+create schema chaos; revoke all on schema chaos from public,anon,authenticated; create table chaos.player_saves(user_id uuid primary key references auth.users(id) on delete cascade,payload text not null,revision integer not null default 1,updated_at text not null,operation_id text,previous_payload text); alter table chaos.player_saves enable row level security; revoke all on all tables in schema chaos from public,anon,authenticated;

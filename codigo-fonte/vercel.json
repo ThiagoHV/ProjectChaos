@@ -1,0 +1,29 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/client",
+  "rewrites": [
+    {
+      "source": "/api/progress",
+      "destination": "https://cijjkkjyhalfbijfrvds.supabase.co/functions/v1/chaos/progress"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/game/index.html",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/game/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ]
+}

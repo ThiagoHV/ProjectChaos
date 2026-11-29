@@ -16,7 +16,7 @@
       if(!inFlight)inFlight={revision,operationId:crypto.randomUUID(),payload:JSON.parse(JSON.stringify(payload))};
       backup();
       try{
-        const response=await fetch('/api/progress',{method:'PUT',headers:{'Content-Type':'application/json','X-Chaos-Account':account},body:JSON.stringify(inFlight),signal:AbortSignal.timeout(15000)});
+        const response=await window.ChaosAuth.fetch('/api/progress',{method:'PUT',headers:{'Content-Type':'application/json','X-Chaos-Account':account},body:JSON.stringify(inFlight),signal:AbortSignal.timeout(15000)});
         const result=await response.json();
         if(response.status===401||result.code==='ACCOUNT_CHANGED'){
           login.hidden=false;stop('A sessão terminou ou a conta mudou em outra aba. Esta partida não será enviada para outra pessoa. Entre na conta original para recuperar sua cópia.');return;
@@ -52,8 +52,8 @@
     async load(){
       start.disabled=true;
       try{
-        const response=await fetch('/api/progress',{cache:'no-store',signal:AbortSignal.timeout(15000)});
-        if(response.status===401){login.hidden=false;start.hidden=true;say('Entre com sua conta ChatGPT para jogar e continuar em qualquer computador.');return;}
+        const response=await window.ChaosAuth.fetch('/api/progress',{cache:'no-store',signal:AbortSignal.timeout(15000)});
+        if(response.status===401){login.hidden=false;start.hidden=true;say('Entre com sua conta GitHub para jogar e continuar em qualquer computador.');return;}
         if(!response.ok)throw new Error('Não foi possível consultar sua conta.');
         const data=await response.json();payload=data.payload;revision=data.revision;account=data.user.id;key='chaos-pending:'+account;
         document.querySelector('#account-name').textContent=data.user.name;logout.hidden=false;
@@ -86,7 +86,7 @@
     // Drain saves queued while an earlier request was in flight.
     for(let i=0;i<3 && dirty && !blocked;i++)await flush();
     if(dirty){recovery.hidden=false;say('Ainda há progresso sem sincronizar. Aguarde ou baixe uma cópia antes de sair.');return;}
-    ready=false;location.assign(logout.href);
+    ready=false;if(!await window.ChaosAuth.logout())ready=true;
   });
   window.addEventListener('online',()=>void flush());
   window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});

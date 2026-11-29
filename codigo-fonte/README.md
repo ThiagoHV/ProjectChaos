@@ -1,36 +1,33 @@
-# PROJECT CHAOS — Web com contas
+# PROJECT CHAOS Web — versão independente
 
-Site público; jogar requer entrada com ChatGPT. Sites fornece autenticação e banco D1. Cada registro pertence ao identificador autenticado no servidor. O cliente não escolhe o dono do save.
+Endereço de publicação: https://project-chaos-thiagohv.vercel.app
 
-Campanhas (três slots), conquistas, desbloqueios, estatísticas e configurações são sincronizados nos pontos de salvamento existentes. A luta em andamento não é um checkpoint retomável. Nenhuma senha é armazenada pelo jogo.
+Entrada: `public/game/index.html`; autenticação: `src/auth.js`; backend: `supabase/functions/chaos/index.ts`. Build copia os assets originais e empacota a autenticação. O motor Godot, WASM e PCK permanecem iguais aos exportados. O carregador já descompacta `index.wasm.gz` no navegador e entrega `application/wasm` ao motor. Cada usuário GitHub tem save próprio, revisão otimista, reenvio idempotente, cópia anterior e proteção contra conflitos.
 
-Gravações usam revisão otimista para impedir que outra aba sobrescreva progresso recente. Falhas preservam uma cópia pendente por conta no navegador; reconexão tenta novamente. Conflitos oferecem download da cópia pendente e recarregamento explícito da nuvem. Aguarde a confirmação antes de fechar ou sair da conta.
+## Login por GitHub
 
-## Desenvolvimento
+Crie um OAuth App no GitHub com callback `https://cijjkkjyhalfbijfrvds.supabase.co/auth/v1/callback`, e configure Client ID/Secret no provedor GitHub do Supabase. Habilite o provedor. Em Authentication → URL Configuration, adicione exatamente:
+- `https://street2suit.vercel.app/`
+- `https://project-chaos-thiagohv.vercel.app/game/index.html`
 
-- `public/game`: exportação Godot preparada e arquivos da página.
-- `shell`: fontes da página e integração de salvamento.
-- `game-src`: port Godot 4.5.1; Windows original permanece separado.
-- `app/api/progress/route.ts`: API autenticada com limite de tamanho e revisão.
-- `db/schema.ts` e `drizzle`: esquema e migrações versionadas.
-- `python prepare_web.py`: prepara o export em public/game e atualiza a página.
-- `node scripts/test-progress.mjs`: isolamento, autenticação, concorrência, limites e validação usando SQLite real em memória.
-- `node scripts/test-cloud.mjs`: cópia pendente, reconexão e conflitos.
-- `npm run build`: gera Worker e arquivos públicos.
+Nenhum SMTP é necessário para o login por GitHub. Não desabilite a validação de sessão do backend.
 
-Login local simulado é exclusivo da prévia do starter. Produção usa identidade fornecida pelo Sites. Sem importação automática de saves locais antigos: isso evita misturar campanhas de pessoas diferentes em computadores compartilhados.
+## Infraestrutura independente
 
+Frontend estático na Vercel Hobby. API própria em Supabase Edge Functions, PostgreSQL e, quando necessário, Storage privado. Nenhuma requisição do runtime passa pelo ChatGPT Sites. Os arquivos antigos de exportação podem permanecer no histórico; os pontos de entrada ativos estão abaixo.
 
-## Segurança e persistência (revisão de 06/11/2026)
+Projeto Supabase: `cijjkkjyhalfbijfrvds` (`thiago-apps`, região São Paulo). As chaves publicáveis identificam o projeto e não autorizam acesso a dados. Chaves de serviço ficam somente no ambiente gerenciado das Edge Functions. Nunca coloque segredos no GitHub.
 
-A identidade vem exclusivamente do login validado pela hospedagem. X-Chaos-Account apenas confirma que a aba ainda pertence à mesma conta; não autentica ninguém nem seleciona o proprietário do registro. Toda consulta e atualização usa a identidade autenticada em SQL parametrizado.
+## Publicação
 
-Novas proteções: prevenção de troca de conta entre abas, trava de partida duplicada no mesmo navegador quando Web Locks está disponível, envio idempotente para respostas perdidas, limites de corpo/profundidade/tamanho, rejeição de propriedades perigosas, validação de campanhas, prevenção de envios de outra origem e cabeçalhos de segurança. A versão anterior do save permanece em previous_payload para recuperação administrativa; não há interface pública de restauração dessa versão.
+Na Vercel, selecione este repositório, Root Directory `codigo-fonte`, comando `npm run build`, Output Directory `dist/client`. O `vercel.json` encaminha a API exclusivamente para sua função no Supabase. Use o projeto Vercel existente; não crie outra cópia.
 
-Testes executados: 120 casos adversariais na API, testes adicionais de SQL parametrizado, concorrência e repetição; simulação de falha de conexão, sessão vencida e troca de conta; 13 testes HTTP pela prévia real; compilação TypeScript; jogo e salvamento no navegador; bloqueio de aba duplicada; tutorial com 11 exercícios repetidos duas vezes e comparação de cada passo (1062 passos em cada execução, resultado true).
+Para reproduzir o banco em uma conta nova, execute `supabase/schema.sql` no SQL Editor de um projeto vazio; configure as funções, URLs e chave publicável para a nova conta. Publique a função pelo Supabase CLI autenticado: `supabase functions deploy chaos --project-ref SEU_PROJECT_REF --no-verify-jwt`. A verificação JWT do gateway é substituída pela autenticação explícita dentro da função, não por acesso aberto aos dados. Mudanças na função precisam ser publicadas no Supabase; um deploy de frontend na Vercel não publica automaticamente o backend.
 
-Limites da verificação: contas fictícias são utilizadas nos testes. O fluxo autenticado com duas contas reais em produção ainda depende da participação dos titulares. Sondagens automáticas anônimas na produção retornaram 403 da borda (1010), portanto não comprovaram o comportamento da API de produção. O tutorial automatizado concluiu com código 0, mas Godot registrou recursos ainda referenciados ao encerrar esse teste; isso não interrompeu a partida. Nenhum teste demonstra ausência absoluta de falhas. Como o combate roda no cliente, isso não constitui um sistema anti-cheat contra alterações do próprio save.
+## Gratuidade e disponibilidade
 
-Cabeçalhos de arquivos estáticos seguem o mecanismo documentado em https://developers.cloudflare.com/workers/static-assets/headers/ . Não modificar cabeçalhos de identidade fora da infraestrutura de autenticação confiável.
+Planos gratuitos têm limites de armazenamento, tráfego, invocações e uso; não são recursos ilimitados. Supabase Free pode pausar projetos inativos. Vercel Hobby é para uso pessoal não comercial. Não habilite planos pagos, cobrança de excedentes ou trials para manter este projeto. Consulte as cotas nos painéis.
 
-Auditoria de dependências: npm audit --omit=dev retornou zero vulnerabilidades conhecidas após atualizar Next para 16.4.5, Zod para 4.6.7, sharp para 0.35.5 e dependências indiretas corrigidas. Esse resultado cobre o catálogo consultado e as dependências de produção, não uma garantia de segurança absoluta.
+## Dados anteriores
+
+Os bancos originais de Chaos e Street2Suit não estão acessíveis pela integração Sites desta execução (retorno projeto não encontrado). Não foi feita uma cópia verificada desses progressos. Preserve os originais e importe um backup validado caso haja dados a recuperar; nunca associe automaticamente um identificador ChatGPT à conta de outro usuário.

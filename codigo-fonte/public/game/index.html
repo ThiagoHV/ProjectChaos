@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cijjkkjyhalfbijfrvds.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="theme-color" content="#080f1c">
   <meta name="description" content="Entre na Grid. Jogue PROJECT CHAOS no navegador: quinze bosses, combate geométrico e um desafio impossível de largar.">
   <title>PROJECT CHAOS — Jogue online</title>
@@ -25,10 +25,11 @@
     </section>
     <section id="stage" class="stage" hidden aria-label="Jogo PROJECT CHAOS"><canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="Área do jogo. Use teclado e mouse. Escape abre a pausa.">Seu navegador precisa suportar jogos WebGL 2.</canvas></section>
   </main>
-  <aside class="account" aria-label="Conta e sincronização"><span id="account-name"></span> <a id="login" hidden href="/signin-with-chatgpt?return_to=%2Fgame%2Findex.html" target="_top">Entrar com ChatGPT →</a> <a id="logout" hidden href="/signout-with-chatgpt?return_to=%2Fgame%2Findex.html" target="_top">Salvar e sair da conta</a><p id="cloud-status" role="status">Consultando sua conta…</p><div id="recovery" hidden><button id="download-save">Baixar cópia do progresso</button><button id="use-cloud">Carregar versão da nuvem</button></div></aside><footer><span class="save-dot" aria-hidden="true"></span> Campanhas, conquistas e configurações salvas na sua conta.<br><small>Aguarde “Salvo na nuvem” e saia da conta ao terminar em um computador compartilhado. O jogo retoma nos pontos de salvamento, não no meio de um combate.</small><p><a href="credits.html">Créditos e licenças</a></p></footer>
+  <aside class="account" aria-label="Conta e sincronização"><span id="account-name"></span> <a id="login" hidden href="#login" target="_top">Entrar com GitHub →</a> <a id="logout" hidden href="#logout" target="_top">Salvar e sair da conta</a><p id="cloud-status" role="status">Consultando sua conta…</p><div id="recovery" hidden><button id="download-save">Baixar cópia do progresso</button><button id="use-cloud">Carregar versão da nuvem</button></div></aside><footer><span class="save-dot" aria-hidden="true"></span> Campanhas, conquistas e configurações salvas na sua conta.<br><small>Aguarde “Salvo na nuvem” e saia da conta ao terminar em um computador compartilhado. O jogo retoma nos pontos de salvamento, não no meio de um combate.</small><p><a href="credits.html">Créditos e licenças</a></p></footer>
   <pre id="diagnostic" hidden aria-label="Diagnóstico local"></pre>
   <script src="index.js"></script>
   <script src="web-config.js"></script>
+  <script src="auth.js"></script>
   <script src="cloud.js"></script>
   <script src="page.js"></script>
 </body>

@@ -1,27 +1,37 @@
-# PROJECT CHAOS Web
+# PROJECT CHAOS Web — versão independente
 
-Cópia recuperada em 22/11/2026. Referência: **Sites v2 / jogo 0.10 / e2bbf47**.
+Endereço de publicação: https://project-chaos-thiagohv.vercel.app
 
-## Comece aqui
+Entrada: `public/game/index.html`; autenticação: `src/auth.js`; backend: `supabase/functions/chaos/index.ts`. Build copia os assets originais e empacota a autenticação. O motor Godot, WASM e PCK permanecem iguais aos exportados. O carregador já descompacta `index.wasm.gz` no navegador e entrega `application/wasm` ao motor. Cada usuário GitHub tem save próprio, revisão otimista, reenvio idempotente, cópia anterior e proteção contra conflitos.
 
-- **Código principal:** `codigo-fonte/`.
-- **Instrução atual para IA:** [PROMPT-PARA-GITHUB.txt](PROMPT-PARA-GITHUB.txt).
-- **Serviços externos necessários:** [INFRAESTRUTURA.txt](INFRAESTRUTURA.txt).
-- **Origem e limites:** [LEIA-ME.txt](LEIA-ME.txt).
-- **Conferência dos arquivos:** [AUDITORIA.json](AUDITORIA.json).
+## Login por GitHub
 
-Para trabalhar com uma IA, envie o ZIP deste projeto e peça: “Leia PROMPT-PARA-GITHUB.txt e execute suas instruções usando esta versão como referência. Preserve aparência, conteúdo e funcionamento. Implemente a infraestrutura necessária e comprove os resultados. Informe qualquer pendência real.” O prompt já está incluído neste pacote; não é necessário procurar outra versão.
+Crie um OAuth App no GitHub com callback `https://cijjkkjyhalfbijfrvds.supabase.co/auth/v1/callback`, e configure Client ID/Secret no provedor GitHub do Supabase. Habilite o provedor. Em Authentication → URL Configuration, adicione exatamente:
+- `https://street2suit.vercel.app/`
+- `https://project-chaos-thiagohv.vercel.app/game/index.html`
 
-## O que esta entrega comprova
+Nenhum SMTP é necessário para o login por GitHub. Não desabilite a validação de sessão do backend.
 
-CRC do ZIP reverificado; verificações anteriores descritas no LEIA-ME.
+## Infraestrutura independente
 
-Inclui fonte Godot Web e template. A entrega Windows está em outro ZIP.
+Frontend estático na Vercel Hobby. API própria em Supabase Edge Functions, PostgreSQL e, quando necessário, Storage privado. Nenhuma requisição do runtime passa pelo ChatGPT Sites. Os arquivos antigos de exportação podem permanecer no histórico; os pontos de entrada ativos estão abaixo.
 
-Os arquivos-fonte foram preservados byte a byte. A reorganização acrescentou instruções, não implementou uma nova hospedagem. Não há garantia de equivalência com uma versão posterior à referência recuperada. Bancos de produção, uploads, contas e segredos não foram exportados. Criar um banco novo não recupera esses dados.
+Projeto Supabase: `cijjkkjyhalfbijfrvds` (`thiago-apps`, região São Paulo). As chaves publicáveis identificam o projeto e não autorizam acesso a dados. Chaves de serviço ficam somente no ambiente gerenciado das Edge Functions. Nunca coloque segredos no GitHub.
 
-## Organização
+## Publicação
 
-O código permanece em sua hierarquia original; configure a pasta de trabalho indicada acima ao instalar/construir. `extras/` só existe quando há material adicional. `documentacao/original/` preserva documentos anteriores como histórico; o prompt atual na raiz tem prioridade. `INVENTARIO-ARQUIVOS.json` e `MANIFESTO-SHA256.txt` descrevem esta entrega.
+Na Vercel, selecione este repositório, Root Directory `codigo-fonte`, comando `npm run build`, Output Directory `dist/client`. O `vercel.json` encaminha a API exclusivamente para sua função no Supabase. Use o projeto Vercel existente; não crie outra cópia.
 
-Publicar o código no GitHub não equivale a colocar todos os serviços no ar. O prompt exige a migração, os testes de fidelidade e a lista das configurações iniciais. Nenhum workflow de deploy novo foi ativado nesta organização.
+Para reproduzir o banco em uma conta nova, execute `supabase/schema.sql` no SQL Editor de um projeto vazio; configure as funções, URLs e chave publicável para a nova conta. Publique a função pelo Supabase CLI autenticado: `supabase functions deploy chaos --project-ref SEU_PROJECT_REF --no-verify-jwt`. A verificação JWT do gateway é substituída pela autenticação explícita dentro da função, não por acesso aberto aos dados. Mudanças na função precisam ser publicadas no Supabase; um deploy de frontend na Vercel não publica automaticamente o backend.
+
+## Gratuidade e disponibilidade
+
+Planos gratuitos têm limites de armazenamento, tráfego, invocações e uso; não são recursos ilimitados. Supabase Free pode pausar projetos inativos. Vercel Hobby é para uso pessoal não comercial. Não habilite planos pagos, cobrança de excedentes ou trials para manter este projeto. Consulte as cotas nos painéis.
+
+## Dados anteriores
+
+Os bancos originais de Chaos e Street2Suit não estão acessíveis pela integração Sites desta execução (retorno projeto não encontrado). Não foi feita uma cópia verificada desses progressos. Preserve os originais e importe um backup validado caso haja dados a recuperar; nunca associe automaticamente um identificador ChatGPT à conta de outro usuário.
+
+## Conteúdo deste repositório
+
+Use `codigo-fonte/` para publicar e manter a versão independente. Consulte o prompt PROMPT-CHAOS-VERCEL-SEM-SITES.txt. Inventários e arquivos de exportação antigos são registros históricos, não a configuração de produção atual.
