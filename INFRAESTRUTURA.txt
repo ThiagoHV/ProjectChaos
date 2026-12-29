@@ -1,1 +1,0 @@
-Frontend: Vercel Hobby. Backend: Supabase Free, projeto thiago-apps. Consulte codigo-fonte/README.md. Nenhuma dependência de runtime do ChatGPT Sites. Publicação de funções e configuração OAuth/TURN são separadas do deploy do frontend.
